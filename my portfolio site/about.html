@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me | Raphael James</title>
+  <meta name="description" content="Educational background, technical skills, and career goals of Raphael James, COS 106 student at Miva Open University.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Same tab bar as index.html, only the active tab changes.
+       Kept identical everywhere so main.js's scroll and mobile menu
+       logic works the same way on every page. -->
+  <header class="tabbar" id="tabbar">
+    <div class="tabbar__inner">
+      <a href="index.html" class="tabbar__logo">
+        <span class="tabbar__prompt">~/</span>raphael<span class="tabbar__cursor-static">_</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="tabbar__list" id="tabbarList">
+          <li><a class="tabbar__tab" href="index.html">home.html</a></li>
+          <li><a class="tabbar__tab is-active" href="about.html" aria-current="page">about.html</a></li>
+          <li><a class="tabbar__tab" href="projects.html">projects.html</a></li>
+          <li><a class="tabbar__tab" href="planner.html">planner.html</a></li>
+          <li><a class="tabbar__tab" href="contact.html">contact.html</a></li>
+        </ul>
+      </nav>
+      <button class="tabbar__toggle" id="tabbarToggle" aria-expanded="false" aria-controls="tabbarList" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         PAGE INTRO
+         Every inner page opens the same way, a small eyebrow line
+         styled like a file path/comment, followed by the page's
+         real heading, so the site keeps one consistent rhythm.
+         ============================================================ -->
+    <section class="pageintro">
+      <p class="eyebrow reveal">// about.md</p>
+      <h1 class="pageintro__heading reveal">About Me</h1>
+      <p class="pageintro__lead reveal">The short version: a student in Abuja learning to build things with JavaScript and Python. Here is the longer version.</p>
+    </section>
+
+    <!-- ============================================================
+         EDUCATIONAL BACKGROUND
+         ============================================================ -->
+    <section class="content-block" aria-labelledby="eduHeading">
+      <p class="eyebrow reveal">// education</p>
+      <h2 id="eduHeading" class="reveal">Educational background</h2>
+      <p class="reveal">I have lived in Abuja for the past twenty years, and it is where most of my schooling has taken place. I attended State Polytechnic, Zaria, where I was first introduced to computing and started building the interest that led to this course. COS 106, Introduction to Web Technologies, at Miva Open University is where I am now formalising that interest into real HTML, CSS, and JavaScript skills, this site is the proof of that work.</p>
+    </section>
+
+    <!-- ============================================================
+         TECHNICAL SKILLS
+         A table is used here rather than another card grid, since a
+         table is genuinely the clearest way to line up a skill next
+         to what it is used for and where it currently stands. This
+         also satisfies the project's table requirement honestly,
+         with content that belongs in a table.
+         ============================================================ -->
+    <section class="content-block" aria-labelledby="skillsHeading">
+      <p class="eyebrow reveal">// skills.json</p>
+      <h2 id="skillsHeading" class="reveal">Technical skills</h2>
+      <p class="reveal">My course leans heavily on backend development, so that is where most of my current focus is. This table is a honest snapshot, not a finished resume, some of these are still very much in progress.</p>
+
+      <div class="table-wrap reveal">
+        <table class="skills-table">
+          <caption class="sr-only">Raphael's current technical skills, what each is used for, and current status</caption>
+          <thead>
+            <tr>
+              <th scope="col">Skill</th>
+              <th scope="col">Used for</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Python</td>
+              <td>Backend logic, scripts like the password generator and file validator on my projects page</td>
+              <td><span class="status-pill status-pill--learning">Learning</span></td>
+            </tr>
+            <tr>
+              <td>JavaScript</td>
+              <td>Backend and interactive frontend work, including the planner and this site's animations</td>
+              <td><span class="status-pill status-pill--learning">Learning</span></td>
+            </tr>
+            <tr>
+              <td>HTML &amp; CSS</td>
+              <td>Structuring and styling every page of this portfolio</td>
+              <td><span class="status-pill status-pill--building">Building with it</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CAREER ASPIRATIONS
+         ============================================================ -->
+    <section class="content-block" aria-labelledby="goalsHeading">
+      <p class="eyebrow reveal">// goals</p>
+      <h2 id="goalsHeading" class="reveal">Career aspirations</h2>
+      <p class="reveal">My goal is to become a programmer. Not just someone who can write code that runs, but someone who writes software that actually helps the people using it. COS 106 is an early step toward that, learning to structure a project properly, document it clearly, and ship something that works from front to back.</p>
+    </section>
+
+    <!-- ============================================================
+         HOBBIES AND INTERESTS
+         ============================================================ -->
+    <section class="content-block" aria-labelledby="hobbiesHeading">
+      <p class="eyebrow reveal">// off-screen</p>
+      <h2 id="hobbiesHeading" class="reveal">Hobbies and interests</h2>
+      <ul class="hobbies-list reveal">
+        <li>
+          <span class="hobbies-list__icon" aria-hidden="true">&#9670;</span>
+          <div>
+            <p class="hobbies-list__title">Reading</p>
+            <p class="hobbies-list__desc">Time away from a screen that still keeps me thinking.</p>
+          </div>
+        </li>
+        <li>
+          <span class="hobbies-list__icon" aria-hidden="true">&#9670;</span>
+          <div>
+            <p class="hobbies-list__title">Basketball</p>
+            <p class="hobbies-list__desc">Where I take the same focus I put into debugging and put it into the game instead.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============================================================
+         VOICE INTRO (MULTIMEDIA)
+         Satisfies the project's audio/video requirement with a real
+         native <audio> element rather than an embedded video, since
+         a short voice note fits an "about me" page more naturally.
+         NOTE FOR RAPHAEL: this points at a placeholder file that does
+         not exist yet. Record a short introduction (10 to 20 seconds
+         is plenty), save it as audio/intro.mp3 in an /audio folder
+         next to /css and /js, and the player below will work as soon
+         as the file is there. Until then browsers will just show the
+         player with no sound loaded, which is expected.
+         ============================================================ -->
+    <section class="content-block" aria-labelledby="voiceHeading">
+      <p class="eyebrow reveal">// voice-intro.mp3</p>
+      <h2 id="voiceHeading" class="reveal">Hear it from me</h2>
+      <p class="reveal">A short audio introduction, in my own words.</p>
+      <audio class="voice-player reveal" controls preload="none">
+        <source src="audio/intro.mp3" type="audio/mpeg">
+        Your browser does not support the audio element. You can still read the sections above for the same information.
+      </audio>
+    </section>
+
+    <div class="pagenav reveal">
+      <a class="pagenav__link" href="index.html"><span aria-hidden="true">&larr;</span> back_to_home()</a>
+      <a class="pagenav__link pagenav__link--next" href="projects.html">view_projects() <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p class="footer__name">Raphael James</p>
+        <p class="footer__tagline">Backend developer in training, based in Abuja. Building this site for COS 106, Miva Open University.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer__heading">Site map</p>
+        <ul class="footer__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Academic planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list footer__list--inline">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Raphael James. Built with HTML, CSS, and vanilla JavaScript for COS 106.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

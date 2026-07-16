@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raphael James | Student Portfolio</title>
+  <meta name="description" content="Raphael James, backend developer in training at State Polytechnic Zaria. COS 106 student portfolio and academic planner.">
+
+  <!-- GOOGLE FONTS: JetBrains Mono gives the site its code editor identity for
+       headings and labels. Inter is the body face, chosen for plain readability
+       so long paragraphs do not fight the monospace headings. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Shared stylesheet, every page in this project links to the same file -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SKIP LINK: lets keyboard and screen reader users jump past the nav
+       straight to the page content instead of tabbing through every link. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ============================================================
+       HEADER / NAV, styled like an editor tab bar.
+       Starts transparent (see .tabbar in CSS), main.js adds the
+       .is-scrolled class once the user scrolls past the hero so the
+       bar gets a solid background and a bottom border.
+       ============================================================ -->
+  <header class="tabbar" id="tabbar">
+    <div class="tabbar__inner">
+
+      <!-- LOGO: written like a terminal prompt (user@host style) rather than
+           a plain wordmark, it doubles as a link back to the homepage. -->
+      <a href="index.html" class="tabbar__logo">
+        <span class="tabbar__prompt">~/</span>raphael<span class="tabbar__cursor-static">_</span>
+      </a>
+
+      <!-- NAV LIST: an actual unordered list of links, satisfies the
+           "lists" and "hyperlinks" requirements at once. Each link looks
+           like an open file tab, with the current page marked aria-current. -->
+      <nav aria-label="Primary">
+        <ul class="tabbar__list" id="tabbarList">
+          <li><a class="tabbar__tab is-active" href="index.html" aria-current="page">home.html</a></li>
+          <li><a class="tabbar__tab" href="about.html">about.html</a></li>
+          <li><a class="tabbar__tab" href="projects.html">projects.html</a></li>
+          <li><a class="tabbar__tab" href="planner.html">planner.html</a></li>
+          <li><a class="tabbar__tab" href="contact.html">contact.html</a></li>
+        </ul>
+      </nav>
+
+      <!-- MOBILE MENU TOGGLE: only visible under 768px (see media query).
+           JS toggles the .is-open class on the nav list above. -->
+      <button class="tabbar__toggle" id="tabbarToggle" aria-expanded="false" aria-controls="tabbarList" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO SECTION
+         Two columns on desktop: an IDE-style code window on the left
+         that "types" a welcome message describing Raphael as a JS
+         object, and a photo card on the right styled like a file
+         preview thumbnail in a code editor's sidebar.
+         ============================================================ -->
+    <section class="hero" aria-label="Welcome">
+      <div class="hero__grid">
+
+        <!-- CODE WINDOW: mimics a real editor window (title bar with
+             traffic-light dots + filename, a line-number gutter, and a
+             code body). The welcome message lives inside it as a
+             JavaScript object literal describing the student, typed out
+             character by character by main.js for a "live coding" feel. -->
+        <div class="codewin reveal">
+          <div class="codewin__titlebar">
+            <span class="codewin__dot codewin__dot--red"></span>
+            <span class="codewin__dot codewin__dot--yellow"></span>
+            <span class="codewin__dot codewin__dot--green"></span>
+            <span class="codewin__filename">welcome.js</span>
+          </div>
+          <div class="codewin__body">
+            <!-- LINE NUMBERS: a static gutter matching the line count of
+                 the welcome script below. Purely visual, aria-hidden so
+                 screen readers do not read out "1 2 3 4..." before the
+                 actual content. -->
+            <ol class="codewin__gutter" aria-hidden="true">
+              <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            </ol>
+            <!-- TYPED CODE TARGET: main.js fills this element's text one
+                 character at a time. The full text also sits in a visually
+                 hidden node so screen reader users get it immediately
+                 instead of waiting on the animation. -->
+            <pre class="codewin__code"><code id="typedCode" aria-hidden="true"></code></pre>
+            <p class="sr-only" id="typedCodeFallback">
+              whoami returns an object: name Raphael James, base Abuja, Nigeria, learning JavaScript and Python, goal become a programmer. Console logs: Welcome to my portfolio.
+            </p>
+          </div>
+        </div>
+
+        <!-- PHOTO CARD: satisfies "student name and photograph" on the
+             homepage. Styled as a file preview thumbnail so it belongs
+             next to the code window instead of looking like a bolted-on
+             headshot. figure/figcaption is the semantic pairing for an
+             image with a caption. -->
+        <figure class="photocard reveal">
+          <img src="images/raphael-profile.jpg" alt="Portrait of Raphael James" class="photocard__img" width="480" height="600">
+          <figcaption class="photocard__caption">
+            <span class="photocard__filename">raphael.jpg</span>
+            <span class="photocard__meta">Raphael James &middot; Abuja, Nigeria</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- STATS ROW: presented as console output, ties back to the
+           terminal identity of the hero instead of using generic
+           icon stat cards. An actual unordered list under the hood. -->
+      <div class="stats reveal" aria-label="Quick facts">
+        <p class="stats__prompt">$ raphael --stats</p>
+        <ul class="stats__list">
+          <li><span class="stats__value">20+</span><span class="stats__label">years in Abuja</span></li>
+          <li><span class="stats__value">2</span><span class="stats__label">languages in progress</span></li>
+          <li><span class="stats__value">3</span><span class="stats__label">projects shipped</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BIOGRAPHY SECTION
+         Three short blocks (started, doing now, headed) rather than
+         one dense paragraph, easier to scan and each one answers a
+         different question a visitor actually has.
+         ============================================================ -->
+    <section class="bio" aria-labelledby="bioHeading">
+      <p class="eyebrow reveal">// about-raphael.md</p>
+      <h2 id="bioHeading" class="reveal">A little about how I got here</h2>
+
+      <div class="bio__grid">
+        <div class="bio__block reveal">
+          <h3>Where I started</h3>
+          <p>I have lived in Abuja for the past twenty years and studied at State Polytechnic, Zaria, where my interest in computing first took shape.</p>
+        </div>
+        <div class="bio__block reveal">
+          <h3>What I am doing now</h3>
+          <p>I am building this portfolio as my COS 106 term project while sharpening my backend skills in JavaScript and Python, the two languages my course leans on most.</p>
+        </div>
+        <div class="bio__block reveal">
+          <h3>Where I am headed</h3>
+          <p>My goal is to become a full time programmer, writing software that actually solves problems for the people using it. Off screen, I am usually reading or on a basketball court.</p>
+        </div>
+      </div>
+
+      <a class="bio__more" href="about.html">read_more() <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <!-- ============================================================
+         QUICK LINKS SECTION
+         Cards that route to the rest of the site, written as function
+         calls to keep the coder voice consistent across the page.
+         Each card is a single link so the whole card area is clickable.
+         ============================================================ -->
+    <section class="quicklinks" aria-labelledby="quicklinksHeading">
+      <p class="eyebrow reveal">// explore</p>
+      <h2 id="quicklinksHeading" class="reveal">Everything lives in one place</h2>
+
+      <ul class="quicklinks__grid">
+        <li class="quicklinks__card reveal">
+          <a href="projects.html">
+            <span class="quicklinks__icon" aria-hidden="true">&lt;/&gt;</span>
+            <span class="quicklinks__title">view_projects()</span>
+            <span class="quicklinks__desc">Three builds in Python and JavaScript, from a password generator to a currency converter.</span>
+          </a>
+        </li>
+        <li class="quicklinks__card reveal">
+          <a href="planner.html">
+            <span class="quicklinks__icon" aria-hidden="true">[ ]</span>
+            <span class="quicklinks__title">open_planner()</span>
+            <span class="quicklinks__desc">A working academic task manager built with vanilla JavaScript, add, complete, and delete tasks.</span>
+          </a>
+        </li>
+        <li class="quicklinks__card reveal">
+          <a href="contact.html">
+            <span class="quicklinks__icon" aria-hidden="true">@</span>
+            <span class="quicklinks__title">get_in_touch()</span>
+            <span class="quicklinks__desc">A validated contact form for questions, feedback, or collaboration.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       Sitemap list, social links (placeholders until real ones are
+       supplied), and the closing credit line required to be honest
+       about how the site was built.
+       ============================================================ -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p class="footer__name">Raphael James</p>
+        <p class="footer__tagline">Backend developer in training, based in Abuja. Building this site for COS 106, Miva Open University.</p>
+      </div>
+
+      <nav aria-label="Footer">
+        <p class="footer__heading">Site map</p>
+        <ul class="footer__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Academic planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__social">
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list footer__list--inline">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Raphael James. Built with HTML, CSS, and vanilla JavaScript for COS 106.</p>
+  </footer>
+
+  <!-- Shared script, loaded at the end of body so the DOM exists before it runs -->
+  <script src="js/main.js"></script>
+</body>
+</html>

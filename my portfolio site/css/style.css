@@ -1,0 +1,1160 @@
+/* =============================================================
+   COS 106 PORTFOLIO STYLESHEET
+   One external file for every page in this project. Sections
+   below are grouped by area of the page, top to bottom.
+   ============================================================= */
+
+/* -------------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES
+   All colours and fonts are defined once here as variables.
+   Every other rule in this file reads from these instead of
+   hardcoding hex values, so the whole palette can be changed
+   in one place if needed.
+   ------------------------------------------------------------- */
+:root {
+  /* Base surfaces: an off white paper background rather than pure
+     white, and a near black ink colour rather than pure black,
+     so nothing on the page fights for the harshest contrast. */
+  --color-bg: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-ink: #14171A;
+  --color-ink-soft: #3A3F42;
+  --color-grey: #6B7280;
+  --color-grey-line: #DDE1E1;
+
+  /* Green is the requested accent colour. A deep forest green
+     carries links, buttons and active states. A brighter green
+     is reserved for small highlights like the blinking cursor,
+     so the accent never floods the page. */
+  --color-green-deep: #1F6E45;
+  --color-green-bright: #3FAE72;
+
+  /* The "code window" component uses its own near black panel so
+     it reads like an actual editor, even though the rest of the
+     page stays light. */
+  --color-code-bg: #12151A;
+  --color-code-line: #262B31;
+  --color-code-text: #E7EAEC;
+
+  /* Two type roles: JetBrains Mono for headings and labels gives
+     the site its coder identity, Inter carries body copy because
+     long paragraphs in monospace are harder to read at a glance. */
+  --font-display: 'JetBrains Mono', 'Courier New', monospace;
+  --font-body: 'Inter', -apple-system, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --shadow-card: 0 10px 28px rgba(20, 23, 26, 0.08);
+  --transition-base: 0.25s ease;
+
+  /* Shared horizontal padding, referenced by every section so
+     the left and right edges line up down the whole page. */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* -------------------------------------------------------------
+   2. RESET AND BASE ELEMENTS
+   A light reset, just enough to remove browser inconsistencies
+   without fighting the browser on everything.
+   ------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* VISUALLY HIDDEN UTILITY: keeps content available to screen
+   readers (like the skip link and the typed hero fallback text)
+   without showing it on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-green-deep);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 200;
+  font-family: var(--font-display);
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Visible keyboard focus everywhere, never removed, only restyled */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-green-deep);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------
+   3. NAV / TAB BAR
+   Fixed to the top of the viewport. Starts transparent so the
+   hero shows through, then main.js adds .is-scrolled once the
+   page has scrolled a little, which this rule reacts to by
+   painting a solid background and a hairline bottom border.
+   ------------------------------------------------------------- */
+.tabbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.tabbar.is-scrolled {
+  background: rgba(250, 250, 248, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-grey-line);
+}
+
+.tabbar__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.tabbar__logo {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.tabbar__prompt {
+  color: var(--color-green-deep);
+}
+
+/* CURSOR: a small blinking underscore next to the logo, done with
+   a keyframe animation rather than a JS interval since it never
+   needs to stop or be triggered by anything. */
+.tabbar__cursor-static {
+  color: var(--color-green-bright);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* TAB LIST: each nav link looks like an open editor tab, a flat
+   rectangle that only gets a coloured underline when active or
+   hovered, instead of a pill or a full background fill. */
+.tabbar__list {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tabbar__tab {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 0.5rem 0.75rem;
+  color: var(--color-grey);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-base), border-color var(--transition-base);
+}
+
+.tabbar__tab:hover {
+  color: var(--color-ink);
+}
+
+.tabbar__tab.is-active {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-green-deep);
+}
+
+/* MOBILE TOGGLE: a plain hamburger button, hidden on desktop by
+   default and only revealed inside the 768px media query below. */
+.tabbar__toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 34px;
+  height: 34px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.tabbar__toggle span {
+  display: block;
+  height: 2px;
+  background: var(--color-ink);
+  border-radius: 2px;
+}
+
+/* -------------------------------------------------------------
+   4. HERO
+   Extra top padding pushes the content below the fixed nav bar.
+   Two column grid on desktop, single column on smaller screens
+   (see media queries).
+   ------------------------------------------------------------- */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(6.5rem, 12vw, 9rem) var(--gutter) 3rem;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: stretch;
+}
+
+/* CODE WINDOW: the hero's signature element. Styled like a real
+   editor window, dark panel, three status dots, a filename tab,
+   a line number gutter and a monospace body. */
+.codewin {
+  background: var(--color-code-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.codewin__titlebar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1rem;
+  background: #1A1E24;
+  border-bottom: 1px solid var(--color-code-line);
+}
+
+.codewin__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.codewin__dot--red { background: #E5605A; }
+.codewin__dot--yellow { background: #E8B84B; }
+.codewin__dot--green { background: #3FAE72; }
+
+.codewin__filename {
+  margin-left: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: #8A9099;
+}
+
+.codewin__body {
+  display: flex;
+  padding: 1.25rem 1rem;
+  flex: 1;
+  min-height: 260px;
+}
+
+/* GUTTER: generated with CSS counters instead of typed numbers,
+   so adding or removing an <li> keeps the numbering correct
+   automatically. aria-hidden in the HTML keeps this decorative
+   for screen readers. */
+.codewin__gutter {
+  counter-reset: line;
+  margin: 0;
+  padding: 0 1rem 0 0;
+  border-right: 1px solid var(--color-code-line);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: #4E545C;
+  user-select: none;
+}
+
+.codewin__gutter li {
+  counter-increment: line;
+  line-height: 1.7;
+  text-align: right;
+}
+
+.codewin__gutter li::before {
+  content: counter(line);
+}
+
+.codewin__code {
+  margin: 0;
+  padding: 0 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--color-code-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* BLINKING CURSOR shown after the typewriter script by main.js,
+   toggled with the .is-typing class so it only blinks while text
+   is actively being typed or right after it finishes. */
+.codewin__code.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-green-bright);
+  vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* PHOTO CARD: styled like a file preview thumbnail sitting beside
+   the code window, a plain image with a caption bar underneath
+   that mimics an editor's file info strip. */
+.photocard {
+  margin: 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.photocard__img {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  flex: 1;
+}
+
+.photocard__caption {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--color-grey-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.photocard__filename {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-green-deep);
+}
+
+.photocard__meta {
+  font-size: 0.8rem;
+  color: var(--color-grey);
+}
+
+/* STATS ROW: presented as terminal output beneath the hero grid,
+   keeps the coder voice consistent instead of switching to a
+   generic icon and number layout. */
+.stats {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px dashed var(--color-grey-line);
+}
+
+.stats__prompt {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-grey);
+  margin: 0 0 1rem;
+}
+
+.stats__prompt::before {
+  content: '';
+}
+
+.stats__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.stats__list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stats__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-green-deep);
+}
+
+.stats__label {
+  font-size: 0.85rem;
+  color: var(--color-grey);
+}
+
+/* -------------------------------------------------------------
+   5. SHARED SECTION STYLES (eyebrow, headings, spacing)
+   ------------------------------------------------------------- */
+section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 5rem) var(--gutter);
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-green-deep);
+  margin: 0 0 0.75rem;
+}
+
+/* CLAMP HEADINGS: font size scales smoothly with the viewport
+   between a minimum and maximum instead of jumping at each
+   breakpoint. */
+h2 {
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  margin-bottom: 2rem;
+}
+
+/* -------------------------------------------------------------
+   6. BIOGRAPHY SECTION
+   ------------------------------------------------------------- */
+.bio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.bio__block h3 {
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-green-deep);
+}
+
+.bio__block p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
+
+.bio__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-green-deep);
+  padding-bottom: 0.15rem;
+  transition: color var(--transition-base), gap var(--transition-base);
+}
+
+.bio__more:hover {
+  color: var(--color-green-deep);
+  gap: 0.65rem;
+}
+
+/* -------------------------------------------------------------
+   7. QUICK LINKS SECTION
+   ------------------------------------------------------------- */
+.quicklinks__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.quicklinks__card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.quicklinks__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(20, 23, 26, 0.12);
+}
+
+.quicklinks__card a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.quicklinks__icon {
+  font-family: var(--font-display);
+  color: var(--color-green-deep);
+  font-size: 1.1rem;
+}
+
+.quicklinks__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.quicklinks__desc {
+  font-size: 0.9rem;
+  color: var(--color-grey);
+}
+
+/* -------------------------------------------------------------
+   8. FOOTER
+   ------------------------------------------------------------- */
+.footer {
+  background: var(--color-ink);
+  color: #C7CBCE;
+  margin-top: 2rem;
+}
+
+.footer__grid {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) 2rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+
+.footer__tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  max-width: 32ch;
+}
+
+.footer__heading {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-green-bright);
+  margin: 0 0 0.85rem;
+}
+
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer__list--inline {
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.footer__list a {
+  font-size: 0.9rem;
+  transition: color var(--transition-base);
+}
+
+.footer__list a:hover {
+  color: #fff;
+}
+
+.footer__copy {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter);
+  border-top: 1px solid #2A2E33;
+  font-size: 0.8rem;
+  color: #7C8288;
+}
+
+/* -------------------------------------------------------------
+   9. SCROLL REVEAL ANIMATION
+   Elements start slightly lower and transparent, main.js uses an
+   IntersectionObserver to add .is-visible once each one scrolls
+   into view, which triggers this transition.
+   ------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respect users who have asked their system for less motion, by
+   skipping the reveal animation and the blinking cursor entirely. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tabbar__cursor-static,
+  .codewin__code.is-typing::after {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------
+   10. RESPONSIVE BREAKPOINTS
+   Tablet first, then mobile, each one narrowing the layout
+   further rather than redesigning it from scratch.
+   ------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photocard__img {
+    min-height: 200px;
+  }
+
+  .bio__grid,
+  .quicklinks__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* -------------------------------------------------------------
+   11. INNER PAGE COMPONENTS
+   Everything below is shared by about.html, projects.html,
+   planner.html and contact.html, kept in the same file so all
+   pages stay visually consistent without duplicating rules.
+   ------------------------------------------------------------- */
+
+/* PAGE INTRO: the opening block every inner page starts with,
+   extra top padding clears the fixed nav the same way .hero does
+   on the homepage. */
+.pageintro {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(6.5rem, 12vw, 9rem) var(--gutter) 1rem;
+}
+
+.pageintro__heading {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.pageintro__lead {
+  max-width: 60ch;
+  color: var(--color-ink-soft);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* CONTENT BLOCK: a plain readable section used for prose heavy
+   parts of a page (education, goals, hobbies). Text is capped to
+   a comfortable line length instead of stretching full width. */
+.content-block p {
+  max-width: 70ch;
+  color: var(--color-ink-soft);
+}
+
+/* SKILLS TABLE: a horizontal scroll wrapper keeps the table from
+   breaking the page layout on narrow screens, the table itself
+   only needs to scroll, nothing else on the page does. */
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+  font-size: 0.9rem;
+}
+
+.skills-table th,
+.skills-table td {
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--color-grey-line);
+  white-space: nowrap;
+}
+
+.skills-table td:nth-child(2) {
+  white-space: normal;
+  min-width: 260px;
+  color: var(--color-ink-soft);
+}
+
+.skills-table thead th {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-grey);
+  background: var(--color-bg);
+}
+
+.skills-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* STATUS PILL: a small rounded label used inside the skills table
+   instead of an arbitrary percentage bar, since "Learning" is an
+   honest status where a made up proficiency number would not be. */
+.status-pill {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.status-pill--learning {
+  background: rgba(31, 110, 69, 0.1);
+  color: var(--color-green-deep);
+}
+
+.status-pill--building {
+  background: rgba(63, 174, 114, 0.16);
+  color: var(--color-green-deep);
+}
+
+/* HOBBIES LIST: a simple two item list, each with a small diamond
+   marker instead of the default bullet, kept in the same visual
+   language as the rest of the site's icons. */
+.hobbies-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  max-width: 60ch;
+}
+
+.hobbies-list li {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+
+.hobbies-list__icon {
+  color: var(--color-green-deep);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.hobbies-list__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.hobbies-list__desc {
+  margin: 0;
+  color: var(--color-grey);
+  font-size: 0.9rem;
+}
+
+/* AUDIO PLAYER: the native browser control, only lightly styled so
+   it keeps the accessible behaviour built into <audio controls>
+   instead of being rebuilt from scratch in JavaScript. */
+.voice-player {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 1.25rem;
+}
+
+/* PAGE NAV: the back/forward links at the bottom of an inner page,
+   written in the same function call style as the homepage's quick
+   link cards to keep the voice consistent site wide. */
+.pagenav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem var(--gutter) clamp(3rem, 6vw, 5rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pagenav__link {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-green-deep);
+  padding-bottom: 0.15rem;
+  transition: color var(--transition-base);
+}
+
+.pagenav__link:hover {
+  color: var(--color-green-deep);
+}
+
+/* -------------------------------------------------------------
+   12. PROJECTS GRID
+   ------------------------------------------------------------- */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.project-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-grey-line);
+}
+
+.project-card__body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.project-card__tech {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-green-deep);
+  margin: 0;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.project-card__desc {
+  font-size: 0.9rem;
+  color: var(--color-ink-soft);
+  margin: 0;
+}
+
+.project-card__desc code {
+  font-family: var(--font-display);
+  background: var(--color-bg);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  font-size: 0.82em;
+}
+
+.project-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+  list-style: disc;
+  font-size: 0.85rem;
+  color: var(--color-grey);
+}
+
+.project-card__list code {
+  font-family: var(--font-display);
+  font-size: 0.82em;
+  color: var(--color-ink-soft);
+}
+
+.project-card__link {
+  margin-top: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-ink);
+  border-bottom: 2px solid var(--color-green-deep);
+  padding-bottom: 0.1rem;
+  align-self: flex-start;
+  word-break: break-all;
+  transition: color var(--transition-base);
+}
+
+.project-card__link:hover {
+  color: var(--color-green-deep);
+}
+
+@media (max-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* -------------------------------------------------------------
+   13. ACADEMIC PLANNER
+   ------------------------------------------------------------- */
+.planner {
+  max-width: 760px;
+}
+
+.task-form__row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.task-form__input,
+.task-form__date {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-grey-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.task-form__input {
+  flex: 1 1 240px;
+}
+
+.task-form__date {
+  flex: 0 1 160px;
+}
+
+.task-form__submit {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  padding: 0.7rem 1.2rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-green-deep);
+  color: #fff;
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.task-form__submit:hover {
+  background: #185939;
+}
+
+/* ERROR MESSAGE: only shown when the form's submit handler decides
+   the task input was empty, toggled with the hidden attribute
+   rather than a class so it also disappears from assistive tech. */
+.task-error {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  color: #B3261E;
+}
+
+.task-meta {
+  margin-top: 1.5rem;
+}
+
+.task-counter {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--color-grey);
+  margin: 0;
+}
+
+.task-list {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.task-list__item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+}
+
+.task-list__checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-green-deep);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.task-list__details {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.task-list__text {
+  font-size: 0.95rem;
+  word-break: break-word;
+}
+
+/* COMPLETED STATE: the parent <li> gets .is-complete toggled by
+   main.js, which fades and strikes through the text, this is a
+   pure CSS reaction to a class, no inline styles involved. */
+.task-list__item.is-complete .task-list__text {
+  text-decoration: line-through;
+  color: var(--color-grey);
+}
+
+.task-list__date {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--color-green-deep);
+  background: rgba(31, 110, 69, 0.08);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.task-list__delete {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--color-grey);
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  flex-shrink: 0;
+  transition: color var(--transition-base);
+}
+
+.task-list__delete:hover {
+  color: #B3261E;
+}
+
+.task-empty {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-grey);
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--color-grey-line);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+  .task-form__date {
+    flex-basis: 100%;
+  }
+
+  .task-list__item {
+    align-items: flex-start;
+  }
+
+  .task-list__details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* NAV COLLAPSES TO A MENU: the tab list becomes a full width
+     dropdown panel, hidden until the hamburger toggle adds
+     .is-open to it via main.js. */
+  .tabbar__toggle {
+    display: flex;
+  }
+
+  .tabbar__list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-grey-line);
+    padding: 0.5rem var(--gutter) 1rem;
+    gap: 0;
+    display: none;
+  }
+
+  .tabbar__list.is-open {
+    display: flex;
+  }
+
+  .tabbar__tab {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-grey-line);
+  }
+
+  .bio__grid,
+  .quicklinks__grid,
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats__list {
+    gap: 1.5rem 2.5rem;
+  }
+}

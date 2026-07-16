@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Planner | Raphael James</title>
+  <meta name="description" content="Interactive academic task planner built with vanilla JavaScript, add tasks, mark them complete, and delete them.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="tabbar" id="tabbar">
+    <div class="tabbar__inner">
+      <a href="index.html" class="tabbar__logo">
+        <span class="tabbar__prompt">~/</span>raphael<span class="tabbar__cursor-static">_</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="tabbar__list" id="tabbarList">
+          <li><a class="tabbar__tab" href="index.html">home.html</a></li>
+          <li><a class="tabbar__tab" href="about.html">about.html</a></li>
+          <li><a class="tabbar__tab" href="projects.html">projects.html</a></li>
+          <li><a class="tabbar__tab is-active" href="planner.html" aria-current="page">planner.html</a></li>
+          <li><a class="tabbar__tab" href="contact.html">contact.html</a></li>
+        </ul>
+      </nav>
+      <button class="tabbar__toggle" id="tabbarToggle" aria-expanded="false" aria-controls="tabbarList" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="pageintro">
+      <p class="eyebrow reveal">// planner.js</p>
+      <h1 class="pageintro__heading reveal">Academic Planner</h1>
+      <p class="pageintro__lead reveal">A small task manager for keeping track of assignments and deadlines. Add a task, tick it off when it is done, delete it when you no longer need it. Everything is saved in this browser so your list is still here next time you visit.</p>
+    </section>
+
+    <section class="planner" aria-labelledby="plannerHeading">
+      <h2 id="plannerHeading" class="sr-only">Task list</h2>
+
+      <!-- ============================================================
+           TASK FORM
+           A plain form (not a JS-built one) so it works with the
+           keyboard and screen readers by default. main.js listens for
+           its submit event, reads the two fields, validates them, and
+           builds a new task from them, it never actually navigates
+           anywhere since preventDefault() stops the normal page reload.
+           ============================================================ -->
+      <form id="taskForm" class="task-form" novalidate>
+        <div class="task-form__row">
+          <label for="taskInput" class="sr-only">Task description</label>
+          <input
+            type="text"
+            id="taskInput"
+            class="task-form__input"
+            placeholder="e.g. Finish COS 106 projects page"
+            autocomplete="off"
+          >
+          <label for="taskDate" class="sr-only">Due date (optional)</label>
+          <input type="date" id="taskDate" class="task-form__date">
+          <button type="submit" class="task-form__submit">add_task()</button>
+        </div>
+        <!-- Live region so a screen reader announces the validation
+             message as soon as it appears, not only if focus happens
+             to land on it. -->
+        <p id="taskError" class="task-error" role="alert" hidden>Type a task before adding it.</p>
+      </form>
+
+      <div class="task-meta">
+        <p id="taskCounter" class="task-counter">0 of 0 tasks completed</p>
+      </div>
+
+      <!-- TASK LIST: starts empty, main.js fills this in with one <li>
+           per task every time the underlying tasks array changes. -->
+      <ul id="taskList" class="task-list"></ul>
+
+      <!-- EMPTY STATE: shown by default, main.js hides it as soon as
+           the first task is added and brings it back if the list is
+           ever emptied out again. -->
+      <p id="taskEmpty" class="task-empty">No tasks yet. Add one above to get started.</p>
+    </section>
+
+    <div class="pagenav reveal">
+      <a class="pagenav__link" href="projects.html"><span aria-hidden="true">&larr;</span> back_to_projects()</a>
+      <a class="pagenav__link pagenav__link--next" href="contact.html">get_in_touch() <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p class="footer__name">Raphael James</p>
+        <p class="footer__tagline">Backend developer in training, based in Abuja. Building this site for COS 106, Miva Open University.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer__heading">Site map</p>
+        <ul class="footer__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Academic planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list footer__list--inline">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Raphael James. Built with HTML, CSS, and vanilla JavaScript for COS 106.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

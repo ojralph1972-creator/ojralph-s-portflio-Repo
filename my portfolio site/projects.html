@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Raphael James</title>
+  <meta name="description" content="Three projects by Raphael James: a secure password generator, an expense tracker, and a file upload validator, built in Python and JavaScript.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="tabbar" id="tabbar">
+    <div class="tabbar__inner">
+      <a href="index.html" class="tabbar__logo">
+        <span class="tabbar__prompt">~/</span>raphael<span class="tabbar__cursor-static">_</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="tabbar__list" id="tabbarList">
+          <li><a class="tabbar__tab" href="index.html">home.html</a></li>
+          <li><a class="tabbar__tab" href="about.html">about.html</a></li>
+          <li><a class="tabbar__tab is-active" href="projects.html" aria-current="page">projects.html</a></li>
+          <li><a class="tabbar__tab" href="planner.html">planner.html</a></li>
+          <li><a class="tabbar__tab" href="contact.html">contact.html</a></li>
+        </ul>
+      </nav>
+      <button class="tabbar__toggle" id="tabbarToggle" aria-expanded="false" aria-controls="tabbarList" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="pageintro">
+      <p class="eyebrow reveal">// projects.md</p>
+      <h1 class="pageintro__heading reveal">Projects</h1>
+      <p class="pageintro__lead reveal">Three small builds that reflect where my backend skills are right now, one in Python and one in JavaScript, plus a second Python project. Each card links to its repository, links are simulated for now until these are hosted properly.</p>
+    </section>
+
+    <!-- ============================================================
+         PROJECTS GRID
+         Each <article> is a self contained project card: a
+         screenshot of the actual code, the project name, the
+         language/tools used, a description of what the code does,
+         and a link. Using <article> here (not a generic <div>) is
+         intentional, each card is content that could stand on its
+         own outside this page.
+         ============================================================ -->
+    <section class="projects" aria-label="Project list">
+      <div class="projects__grid">
+
+        <article class="project-card reveal">
+          <img class="project-card__img" src="images/project-password-generator.jpeg" alt="Python code for the generate_secure_password function, showing the secrets and string modules in use" width="553" height="411">
+          <div class="project-card__body">
+            <p class="project-card__tech">Python</p>
+            <h2 class="project-card__title">Secure Password Generator</h2>
+            <p class="project-card__desc">A function that builds a cryptographically secure password using Python's <code>secrets</code> module instead of the regular <code>random</code> module, which matters because <code>random</code> is predictable enough to be unsafe for anything security related. It builds its character pool from letters, and optionally digits and symbols, based on flags passed in, then clamps the requested length to a safe range between 8 and 64 characters before generating the result.</p>
+            <ul class="project-card__list">
+              <li>Uses <code>secrets.choice()</code> for randomness that is safe for security purposes</li>
+              <li>Character set is built conditionally from digits and special character flags</li>
+              <li>Returns a dictionary with the password and its length</li>
+            </ul>
+            <a class="project-card__link" href="#">github.com/raphael-james/secure-password-generator</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <img class="project-card__img" src="images/project-currency-converter.jpeg" alt="JavaScript code for the ExpenseTracker class, showing its constructor, addExpense, and renderList methods" width="465" height="411">
+          <div class="project-card__body">
+            <p class="project-card__tech">JavaScript</p>
+            <h2 class="project-card__title">Expense Tracker</h2>
+            <p class="project-card__desc">An <code>ExpenseTracker</code> class that keeps a running list of expenses in memory. Its <code>addExpense()</code> method builds an object with an id from <code>Date.now()</code>, a description, a parsed amount, and a currency, pushes it into the array, then calls <code>renderList()</code> to redraw the list on the page by mapping every expense into an <code>&lt;li&gt;</code> and joining the result into the container's <code>innerHTML</code>.</p>
+            <ul class="project-card__list">
+              <li>Class based state management instead of loose global variables</li>
+              <li>DOM updates handled with <code>querySelector</code> and template literals</li>
+              <li>Each expense stores its own currency, ready to support more than one</li>
+            </ul>
+            <a class="project-card__link" href="#">github.com/raphael-james/expense-tracker</a>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <img class="project-card__img" src="images/project-file-validator.jpeg" alt="Python code for the sanitize_and_hash_upload function, showing use of the os and hashlib modules" width="465" height="411">
+          <div class="project-card__body">
+            <p class="project-card__tech">Python</p>
+            <h2 class="project-card__title">File Upload Validator &amp; Hasher</h2>
+            <p class="project-card__desc">A <code>sanitize_and_hash_upload()</code> function written for handling file uploads safely. It uses <code>os.path.basename()</code> to strip out any folder path from the filename so a malicious upload cannot write outside the intended folder, then replaces spaces with underscores. It also runs the file's bytes through <code>hashlib.sha256()</code> to generate a hash, useful for catching duplicate uploads without comparing entire files.</p>
+            <ul class="project-card__list">
+              <li>Filename sanitising with <code>os.path.basename()</code> to prevent path traversal</li>
+              <li>SHA-256 hashing via <code>hashlib</code> for duplicate detection</li>
+              <li>Returns file size in kilobytes alongside the hash and safe filename</li>
+            </ul>
+            <a class="project-card__link" href="#">github.com/raphael-james/upload-validator</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="pagenav reveal">
+      <a class="pagenav__link" href="about.html"><span aria-hidden="true">&larr;</span> back_to_about()</a>
+      <a class="pagenav__link pagenav__link--next" href="planner.html">open_planner() <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__about">
+        <p class="footer__name">Raphael James</p>
+        <p class="footer__tagline">Backend developer in training, based in Abuja. Building this site for COS 106, Miva Open University.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer__heading">Site map</p>
+        <ul class="footer__list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About me</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="planner.html">Academic planner</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="footer__social">
+        <p class="footer__heading">Elsewhere</p>
+        <ul class="footer__list footer__list--inline">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">&copy; 2026 Raphael James. Built with HTML, CSS, and vanilla JavaScript for COS 106.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
